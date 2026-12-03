@@ -91,17 +91,6 @@ void ARoadCreator::GenerateRoad()
 		NewSplineMesh.EndTang = EndTang;
 		// --
 		
-		// -- Parametrage de la staticMesh
-		UStaticMesh* RoadMesh = GetRoadStaticMesh(RoadParameters.RoadType);
-		if (RoadMesh != nullptr)
-		{
-			NewSplineMesh.StaticMesh = RoadMesh;
-		}
-		else
-		{
-			NewSplineMesh.StaticMesh = GetRoadStaticMesh(ERoadType::Road); // Normalement il y en aura forcément un
-		}
-		
 		// -- Calcul de la scale
 		// StartScale
 		if (PrecedentNeighbour)
@@ -132,19 +121,16 @@ void ARoadCreator::GenerateRoad()
 			NewSplineMesh.EndScale = (FVector2D(1, RoadParameters.Width));
 		}
 		
-		if (PrecedentNeighbour != nullptr)
+		// -- Parametrage de la staticMesh
+		UStaticMesh* RoadMesh = GetRoadStaticMesh(RoadParameters.RoadType);
+		if (RoadMesh != nullptr)
 		{
-			//Si je suis de la terre et que mon précedent est une route (C'est brûte mais j'ai plus le temps)
-			if (NewSplineMesh.StaticMesh == GetRoadStaticMesh(ERoadType::Dirt) && PrecedentNeighbour->GetStaticMesh() == GetRoadStaticMesh(ERoadType::Road))
-			{
-				PrecedentNeighbour->SetStaticMesh(RoadToDirtMesh);
-			}
-			else if (NewSplineMesh.StaticMesh == GetRoadStaticMesh(ERoadType::Road) && PrecedentNeighbour->GetStaticMesh() == GetRoadStaticMesh(ERoadType::Dirt))
-			{
-				PrecedentNeighbour->SetStaticMesh(DirtToRoadMesh);
-			}
+			NewSplineMesh.StaticMesh = RoadMesh;
 		}
-		
+		else
+		{
+			NewSplineMesh.StaticMesh = GetRoadStaticMesh(ERoadType::Road); // Normalement il y en aura forcément un
+		}
 		
 		// Maintenant on compare ce nouveau mesh calculé avec celui déjà en place pour voir si jamais il est different
 		if (GeneratedSplineMeshes.Num() > i) // Si il éxiste un mesh avec le même "ID"
