@@ -91,6 +91,17 @@ void ARoadCreator::GenerateRoad()
 		NewSplineMesh.EndTang = EndTang;
 		// --
 		
+		// -- Parametrage de la staticMesh
+		UStaticMesh* RoadMesh = GetRoadStaticMesh(RoadParameters.RoadType);
+		if (RoadMesh != nullptr)
+		{
+			NewSplineMesh.StaticMesh = RoadMesh;
+		}
+		else
+		{
+			NewSplineMesh.StaticMesh = GetRoadStaticMesh(ERoadType::Road); // Normalement il y en aura forcément un
+		}
+		
 		// -- Calcul de la scale
 		// StartScale
 		if (PrecedentNeighbour)
@@ -115,22 +126,26 @@ void ARoadCreator::GenerateRoad()
 			
 			float LerpedRoadScale = FMath::Lerp(RoadParameters.Width, nextRoadParameter.Width, LerpValue);
 			NewSplineMesh.EndScale = (FVector2D(1, LerpedRoadScale));
+			
+			if (PrecedentNeighbour != nullptr)
+			{
+				// C'est brute mais j'ai plus le temps 
+				if (PrecedentNeighbour->GetStaticMesh() == GetRoadStaticMesh(ERoadType::Dirt) && NewSplineMesh.StaticMesh == GetRoadStaticMesh(ERoadType::Road))
+				{
+					PrecedentNeighbour->SetStaticMesh(DirtToRoadMesh);
+				}
+				else if (PrecedentNeighbour->GetStaticMesh() == GetRoadStaticMesh(ERoadType::Road) && NewSplineMesh.StaticMesh == GetRoadStaticMesh(ERoadType::Dirt))
+				{
+					PrecedentNeighbour->SetStaticMesh(RoadToDirtMesh);
+				}
+			}
 		}
 		else
 		{
 			NewSplineMesh.EndScale = (FVector2D(1, RoadParameters.Width));
 		}
 		
-		// -- Parametrage de la staticMesh
-		UStaticMesh* RoadMesh = GetRoadStaticMesh(RoadParameters.RoadType);
-		if (RoadMesh != nullptr)
-		{
-			NewSplineMesh.StaticMesh = RoadMesh;
-		}
-		else
-		{
-			NewSplineMesh.StaticMesh = GetRoadStaticMesh(ERoadType::Road); // Normalement il y en aura forcément un
-		}
+		
 		
 		// Maintenant on compare ce nouveau mesh calculé avec celui déjà en place pour voir si jamais il est different
 		if (GeneratedSplineMeshes.Num() > i) // Si il éxiste un mesh avec le même "ID"

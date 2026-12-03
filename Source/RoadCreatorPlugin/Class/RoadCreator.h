@@ -46,6 +46,12 @@ public:
 	TMap<ERoadType, TObjectPtr<UStaticMesh>> RoadMeshes;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RoadCreator")
+	TObjectPtr<UStaticMesh> RoadToDirtMesh;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RoadCreator")
+	TObjectPtr<UStaticMesh> DirtToRoadMesh;;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RoadCreator")
 	float DefaultWidth = 1.0f;
 	
 	UPROPERTY()

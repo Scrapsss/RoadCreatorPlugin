@@ -6,8 +6,5 @@ UENUM(BlueprintType)
 enum class ERoadType : uint8
 {
 	Road,
-	Grass,
-	Gravel,
 	Dirt,
-	Snow
 };
