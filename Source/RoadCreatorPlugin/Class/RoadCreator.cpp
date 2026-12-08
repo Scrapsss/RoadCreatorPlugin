@@ -168,6 +168,7 @@ void ARoadCreator::GenerateRoad()
 				SplineMesh->SetStaticMesh(NewSplineMesh.StaticMesh);
 				SplineMesh->SetStartScale(NewSplineMesh.StartScale);
 				SplineMesh->SetEndScale(NewSplineMesh.EndScale);
+				SplineMesh->SetCastShadow(false);
 				SplineMesh->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 				SplineMesh->SetCollisionResponseToAllChannels(ECR_Block);
 				SplineMesh->UpdateMesh();
@@ -209,6 +210,7 @@ void ARoadCreator::GenerateRoad()
 			SplineMesh->SetStaticMesh(NewSplineMesh.StaticMesh);
 			SplineMesh->SetStartScale(NewSplineMesh.StartScale);
 			SplineMesh->SetEndScale(NewSplineMesh.EndScale);
+			SplineMesh->SetCastShadow(false);
 			SplineMesh->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 			SplineMesh->SetCollisionResponseToAllChannels(ECR_Block);
 			SplineMesh->UpdateMesh();
@@ -270,7 +272,7 @@ void ARoadCreator::OldGenerateRoad()
 		
 		// -- Calcul des positions & Tangentes
 		FVector StartPos = SplineComponent->GetLocationAtDistanceAlongSpline(MeshSize.X * i, ESplineCoordinateSpace::Local);
-		FVector EndPos = SplineComponent->GetLocationAtDistanceAlongSpline(FMath::Min(MeshSize.X * (i + 1),SplineComponent->GetSplineLength()), ESplineCoordinateSpace::Local);
+		FVector EndPos = SplineComponent->GetLocationAtDistanceAlongSpline(FMath::Min((MeshSize.X + 1) * (i + 1),SplineComponent->GetSplineLength()), ESplineCoordinateSpace::Local);
 		
 		FVector StartTang = SplineComponent->GetTangentAtDistanceAlongSpline(MeshSize.X * i, ESplineCoordinateSpace::Local);
 		FVector EndTang = SplineComponent->GetTangentAtDistanceAlongSpline(MeshSize.X * (i + 1), ESplineCoordinateSpace::Local);
@@ -347,6 +349,7 @@ void ARoadCreator::OldGenerateRoad()
 				SplineMesh->SetStaticMesh(NewSplineMesh.StaticMesh);
 				SplineMesh->SetStartScale(NewSplineMesh.StartScale);
 				SplineMesh->SetEndScale(NewSplineMesh.EndScale);
+				SplineMesh->SetCastShadow(false);
 				SplineMesh->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 				SplineMesh->SetCollisionResponseToAllChannels(ECR_Block);
 				SplineMesh->UpdateMesh();
@@ -388,6 +391,7 @@ void ARoadCreator::OldGenerateRoad()
 			SplineMesh->SetStaticMesh(NewSplineMesh.StaticMesh);
 			SplineMesh->SetStartScale(NewSplineMesh.StartScale);
 			SplineMesh->SetEndScale(NewSplineMesh.EndScale);
+			SplineMesh->SetCastShadow(false);
 			SplineMesh->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 			SplineMesh->SetCollisionResponseToAllChannels(ECR_Block);
 			SplineMesh->UpdateMesh();
