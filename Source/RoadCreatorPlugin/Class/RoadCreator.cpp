@@ -56,8 +56,8 @@ void ARoadCreator::GenerateRoad()
 	{
 		for (int i = 0; i < GeneratedSplineMeshes.Num() - NumberOfMeshes; i++)
 		{
-			GeneratedSplineMeshes[GeneratedSplineMeshes.Num() - i - 1]->DestroyComponent();
-			GeneratedSplineMeshes.RemoveAt(GeneratedSplineMeshes.Num() - i - 1);
+			GeneratedSplineMeshes[GeneratedSplineMeshes.Num() - 1]->DestroyComponent();
+			GeneratedSplineMeshes.RemoveAt(GeneratedSplineMeshes.Num() - 1);
 		}
 	}
 	
